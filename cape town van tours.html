@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cape Town Van Tours | Airport Pickup & Guided Tours</title>
+    <meta name="description" content="Professional van driver offering guided tours around Cape Town with airport pickup service. Flexible pricing available for individuals and groups.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1e40af",
+                        secondary: "#3b82f6",
+                        accent: "#f59e0b",
+                        "dark-blue": "#1e3a8a"
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    },
+                    spacing: {
+                        '128': '32rem',
+                        '144': '36rem'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        .tour-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .contact-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-roboto">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-van-shuttle text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800 font-poppins">Cape Town Van Tours</h1>
+                        <p class="text-xs text-gray-600">Professional Guided Tours</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">Home</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">Services</a>
+                    <a href="#tours" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">Tours</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">Contact</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
+                <div class="flex flex-col space-y-3 mt-4">
+                    <a href="#home" class="mobile-nav-link text-gray-700 hover:text-primary font-medium py-2">Home</a>
+                    <a href="#services" class="mobile-nav-link text-gray-700 hover:text-primary font-medium py-2">Services</a>
+                    <a href="#tours" class="mobile-nav-link text-gray-700 hover:text-primary font-medium py-2">Tours</a>
+                    <a href="#contact" class="mobile-nav-link text-gray-700 hover:text-primary font-medium py-2">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 font-poppins">Explore Cape Town in Comfort</h2>
+                <p class="text-xl mb-8 opacity-90">Professional van driver offering personalized tours with airport pickup service</p>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 md:p-8 mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-plane-arrival text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Airport Pickup</h3>
+                            <p class="text-sm opacity-80">Convenient pickup from Cape Town International Airport</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-map-marked-alt text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Guided Tours</h3>
+                            <p class="text-sm opacity-80">Customized tours to all major attractions</p>
+                        </div>
+                        
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-comments-dollar text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Flexible Pricing</h3>
+                            <p class="text-sm opacity-80">Competitive rates with group discounts available</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="bg-accent hover:bg-yellow-500 text-gray-900 font-semibold py-3 px-8 rounded-lg transition-colors duration-200 inline-flex items-center justify-center">
+                        <i class="fas fa-calendar-alt mr-2"></i>
+                        Book Your Tour
+                    </a>
+                    <a href="tel:0836855232" class="bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200 inline-flex items-center justify-center">
+                        <i class="fas fa-phone mr-2"></i>
+                        Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4 font-poppins">Our Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Professional van transportation services tailored to your needs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 hover:border-primary transition-colors duration-200">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-plane text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Airport Transfers</h3>
+                    <p class="text-gray-600 mb-4">Reliable pickup and drop-off service from Cape Town International Airport. Perfect for tourists and business travelers.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Meet & greet service
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Flight tracking
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Luggage assistance
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 hover:border-primary transition-colors duration-200">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-map-signs text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">City & Peninsula Tours</h3>
+                    <p class="text-gray-600 mb-4">Explore Cape Town's highlights including Table Mountain, Cape Point, Winelands, and more with a knowledgeable local driver.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Customizable itineraries
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Photo stops included
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Local insights
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 hover:border-primary transition-colors duration-200">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Group Transportation</h3>
+                    <p class="text-gray-600 mb-4">Perfect for families, corporate groups, or friends traveling together. Comfortable van with ample space for luggage.</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Up to 8 passengers
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Flexible scheduling
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Competitive group rates
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Section -->
+    <section id="tours" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4 font-poppins">Popular Tour Packages</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Prices can be discussed based on group size and specific requirements</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="tour-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300">
+                    <div class="relative h-48">
+                        <img 
+                            src="https://picsum.photos/600/400?random=1" 
+                            alt="Table Mountain and City Tour" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                        <div class="absolute top-4 left-4 bg-accent text-gray-900 font-semibold py-1 px-3 rounded-full text-sm">
+                            Most Popular
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Cape Town City Tour</h3>
+                        <p class="text-gray-600 mb-4">Explore the Mother City's iconic landmarks including Table Mountain, V&A Waterfront, and historical sites.</p>
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-700 mb-2">Highlights:</h4>
+                            <ul class="text-gray-600 text-sm space-y-1">
+                                <li class="flex items-center">
+                                    <i class="fas fa-mountain text-primary mr-2"></i>
+                                    Table Mountain Cable Car
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-umbrella-beach text-primary mr-2"></i>
+                                    Camps Bay & Clifton Beaches
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-ship text-primary mr-2"></i>
+                                    V&A Waterfront
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">Price on Request</span>
+                            <a href="#contact" class="bg-primary hover:bg-dark-blue text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                                Inquire Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tour-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300">
+                    <div class="relative h-48">
+                        <img 
+                            src="https://picsum.photos/600/400?random=2" 
+                            alt="Cape Peninsula Tour" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Cape Peninsula Tour</h3>
+                        <p class="text-gray-600 mb-4">Journey to the southernmost tip of Africa with stunning coastal views and wildlife encounters.</p>
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-700 mb-2">Highlights:</h4>
+                            <ul class="text-gray-600 text-sm space-y-1">
+                                <li class="flex items-center">
+                                    <i class="fas fa-lighthouse text-primary mr-2"></i>
+                            Cape Point & Lighthouse
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-paw text-primary mr-2"></i>
+                                Boulders Penguin Colony
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-route text-primary mr-2"></i>
+                                Chapman's Peak Drive
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">Price on Request</span>
+                        <a href="#contact" class="bg-primary hover:bg-dark-blue text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="tour-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300">
+                    <div class="relative h-48">
+                        <img 
+                            src="https://picsum.photos/600/400?random=3" 
+                            alt="Winelands Tour" 
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Cape Winelands Tour</h3>
+                        <p class="text-gray-600 mb-4">Experience world-class wine tasting in Stellenbosch, Franschhoek, and Paarl with scenic vineyard views.</p>
+                        <div class="mb-4">
+                            <h4 class="font-medium text-gray-700 mb-2">Highlights:</h4>
+                            <ul class="text-gray-600 text-sm space-y-1">
+                            <li class="flex items-center">
+                                <i class="fas fa-wine-glass-alt text-primary mr-2"></i>
+                                Wine Tasting & Pairings
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-archway text-primary mr-2"></i>
+                                Historic Cape Dutch Architecture
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-utensils text-primary mr-2"></i>
+                                Gourmet Lunch Options
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">Price on Request</span>
+                        <a href="#contact" class="bg-primary hover:bg-dark-blue text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                            Inquire Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-700 mb-4">
+                    <i class="fas fa-info-circle text-accent mr-2"></i>
+                    <strong>Note:</strong> All prices are negotiable based on group size, duration, and specific requirements. Contact us for a personalized quote.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4 font-poppins">Contact & Booking</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Get in touch to discuss your tour requirements and pricing</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="contact-card rounded-xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Get Your Quote</h3>
+                    
+                    <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="Your name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="your@email.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                            placeholder="Your phone number">
+                    </div>
+                    
+                    <div>
+                        <label for="tour-type" class="block text-gray-700 font-medium mb-2">Tour Type</label>
+                        <select id="tour-type" name="tour-type" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Select a tour type</option>
+                            <option value="airport">Airport Transfer</option>
+                            <option value="city">City Tour</option>
+                            <option value="peninsula">Peninsula Tour</option>
+                            <option value="winelands">Winelands Tour</option>
+                            <option value="custom">Custom Tour</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-gray-700 font-medium mb-2">Your Requirements</label>
+                        <textarea id="message" name="message" rows="4" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="Tell us about your group size, preferred dates, and any specific requirements..."></textarea>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="checkbox" id="pricing-discussion" name="pricing-discussion" 
+                            class="w-4 h-4 text-primary focus:ring-primary border-gray-300 rounded">
+                        <label for="pricing-discussion" class="ml-2 text-gray-700">
+                            I understand that pricing will be discussed based on my specific requirements
+                        </label>
+                    </div>
+                    
+                    <button type="submit" 
+                        class="w-full bg-primary hover:bg-dark-blue text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Inquiry
+                    </button>
+                </form>
+            </div>
+            
+            <div class="space-y-8">
+                <div class="bg-gray-50 rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-1">Phone Number</h4>
+                            <a href="tel:0836855232" class="text-xl font-bold text-primary hover:text-dark-blue transition-colors duration-200">
+                                083 685 5232
+                            </a>
+                            <p class="text-gray-600 text-sm mt-1">Available for calls and WhatsApp</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-1">Email Address</h4>
+                            <a href="mailto:mehariem@yahoo.com" class="text-lg font-medium text-primary hover:text-dark-blue transition-colors duration-200">
+                                mehariem@yahoo.com
+                            </a>
+                            <p class="text-gray-600 text-sm mt-1">Response within 24 hours</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-1">Service Area</h4>
+                            <p class="text-lg font-medium text-gray-800">Cape Town & Surrounding Areas</p>
+                            <p class="text-gray-600 text-sm mt-1">Including airport transfers and regional tours</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-accent/10 rounded-xl p-8">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Pricing Information</h4>
+                    <p class="text-gray-700 mb-3">
+                        <i class="fas fa-comments-dollar text-accent mr-2"></i>
+                        <strong>All prices are negotiable and can be discussed</strong>
+                    </p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                        Rates vary based on group size and tour duration
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Discounts available for larger groups
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Custom quotes provided for specific requirements
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark-blue text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-van-shuttle text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 font-poppins">Cape Town Van Tours</h3>
+                <p class="text-gray-300">Professional guided tours with airport pickup service in Cape Town</p>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="text-gray-300 hover:text-white transition-colors duration-200">Home</a></li>
+                    <li><a href="#services" class="text-gray-300 hover:text-white transition-colors duration-200">Services</a></li>
+                    <li><a href="#tours" class="text-gray-300 hover:text-white transition-colors duration-200">Tours</a></li>
+                    <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-200">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold mb-4">Contact Details</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-center">
+                        <i class="fas fa-phone mr-3 text-gray-300"></i>
+                        <a href="tel:0836855232" class="text-gray-300 hover:text-white transition-colors duration-200">083 685 5232</a>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope mr-3 text-gray-300"></i>
+                        <a href="mailto:mehariem@yahoo.com" class="text-gray-300 hover:text-white transition-colors duration-200">mehariem@yahoo.com</a>
+                    </li>
+                </ul>
+                
+                <div class="mt-6">
+                    <h4 class="text-lg font-semibold mb-4">Business Hours</h4>
+                    <p class="text-gray-300">Monday - Sunday: 7:00 AM - 10:00 PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/20 mt-8 pt-8 text-center">
+            <p class="text-gray-300">© 2024 Cape Town Van Tours. All rights reserved.</p>
+            <p class="text-gray-400 text-sm mt-2">Professional van driver offering tours around Cape Town with airport pickup service</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Cookie Consent -->
+<div id="cookie-consent" class="hidden fixed bottom-0 left-0 right-0 bg-gray-800 text-white p-4 z-50">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+        <p class="mb-4 md:mb-0">This website uses cookies to ensure you get the best experience. <a href="#" class="underline hover:text-accent">Learn more</a></p>
+        <div class="flex space-x-4">
+            <button id="cookie-accept" class="bg-primary hover:bg-secondary text-white font-medium py-2 px-6 rounded-lg transition-colors duration-200">
+            Accept
+        </button>
+        <button id="cookie-decline" class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-lg transition-colors duration-200">
+            Decline
+        </button>
+    </div>
+</div>
+</div>
+
+<script>
+    // Define data at the beginning
+    const tourPackages = [
+        {
+            "id": 1,
+            "title": "Cape Town City Tour",
+            "description": "Explore the Mother City's iconic landmarks including Table Mountain, V&A Waterfront, and historical sites.",
+            "image": "https://picsum.photos/600/400?random=1",
+            "highlights": [
+                "Table Mountain Cable Car",
+                "Camps Bay & Clifton Beaches",
+                "V&A Waterfront"
+            ],
+            "popular": true
+        },
+        {
+            "id": 2,
+            "title": "Cape Peninsula Tour",
+            "description": "Journey to the southernmost tip of Africa with stunning coastal views and wildlife encounters.",
+            "image": "https://picsum.photos/600/400?random=2",
+            "highlights": [
+                "Cape Point & Lighthouse",
+                "Boulders Penguin Colony",
+                "Chapman's Peak Drive"
+            ],
+            "popular": false
+        },
+        {
+            "id": 3,
+            "title": "Cape Winelands Tour",
+            "description": "Experience world-class wine tasting in Stellenbosch, Franschhoek, and Paarl with scenic vineyard views.",
+            "image": "https://picsum.photos/600/400?random=3",
+            "highlights": [
+                "Wine Tasting & Pairings",
+                "Historic Cape Dutch Architecture",
+                "Gourmet Lunch Options"
+            ],
+            "popular": false
+        }
+    ];
+
+    const contactInfo = {
+        "email": "mehariem@yahoo.com",
+        "phone": "0836855232",
+        "serviceArea": "Cape Town & Surrounding Areas",
+        "businessHours": "Monday - Sunday: 7:00 AM - 10:00 PM"
+    };
+
+    // Mobile menu toggle
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener("click", function(e) {
+            e.preventDefault();
+            mobileMenu.classList.toggle("hidden");
+        });
+    }
+
+    // Navigation link handling
+    const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
+    navLinks.forEach(link => {
+        link.addEventListener("click", function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href").substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                // Close mobile menu if open
+                if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
+                    mobileMenu.classList.add("hidden");
+                }
+                
+                // Smooth scroll to target
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: "smooth"
+                });
+            }
+        });
+    });
+
+    // Contact form handling
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+        contactForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                "name": document.getElementById("name").value,
+                "email": document.getElementById("email").value,
+            "phone": document.getElementById("phone").value,
+            "tourType": document.getElementById("tour-type").value,
+            "message": document.getElementById("message").value,
+            "pricingDiscussion": document.getElementById("pricing-discussion").checked
+            };
+            
+            // In a real implementation, you would send this to a server
+            // For now, we'll show a success message
+            alert("Thank you for your inquiry! We will contact you at " + formData.email + " or " + formData.phone + " to discuss pricing and availability.");
+            
+            // Reset form
+            contactForm.reset();
+        });
+    }
+
+    // Cookie consent
+    const cookieConsent = document.getElementById("cookie-consent");
+    const cookieAccept = document.getElementById("cookie-accept");
+    const cookieDecline = document.getElementById("cookie-decline");
+
+    // Check if cookie consent was already given
+    if (!localStorage.getItem("cookieConsent")) {
+        setTimeout(() => {
+            if (cookieConsent) cookieConsent.classList.remove("hidden");
+        }, 1000);
+
+        if (cookieAccept) {
+            cookieAccept.addEventListener("click", function(e) {
+                e.preventDefault();
+                localStorage.setItem("cookieConsent", "accepted");
+                if (cookieConsent) cookieConsent.classList.add("hidden");
+            });
+        }
+
+        if (cookieDecline) {
+            cookieDecline.addEventListener("click", function(e) {
+                e.preventDefault();
+                localStorage.setItem("cookieConsent", "declined");
+                if (cookieConsent) cookieConsent.classList.add("hidden");
+            });
+        }
+    }
+
+    // Initialize tooltips for contact info
+    const contactElements = document.querySelectorAll("[href^='tel:'], [href^='mailto:']");
+    contactElements.forEach(element => {
+        element.addEventListener("click", function(e) {
+            // In a real implementation, this would trigger the phone/email app
+            console.log("Contact action triggered:", this.getAttribute("href"));
+        });
+    });
+
+    // Add smooth scrolling to all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href").substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: "smooth"
+                });
+            }
+        });
+    });
+
+    // Form validation
+    const validateForm = () => {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+        const pricingDiscussion = document.getElementById("pricing-discussion").checked;
+        
+        if (!name || !email || !message) {
+            alert("Please fill in all required fields: Name, Email, and Message.");
+            return false;
+        }
+        
+        if (!pricingDiscussion) {
+            alert("Please acknowledge that pricing will be discussed based on your specific requirements.");
+            return false;
+        }
+        
+        return true;
+    };
+</script>
+</body>
+</html>
